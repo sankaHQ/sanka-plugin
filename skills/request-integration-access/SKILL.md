@@ -9,7 +9,7 @@ Use only the attached Sanka MCP tools in this thread.
 
 Workflow:
 
-1. Require the account's `account_ref` exactly as a Sanka tool returned it: from `requestable` on `READ_ACTION_CONNECT_REQUIRED` or `ACCESS_REQUIRED`, or an account marked as needing an approver. If it is missing, run the question again (for example with `list_read_actions` or `run_read_action`) to get the accounts, and ask the user which one; never invent a ref.
+1. Require the account's `account_ref` exactly as a Sanka tool already returned it in this conversation: from `requestable` on the refusal (`READ_ACTION_CONNECT_REQUIRED`, `ACCESS_REQUIRED`, `ACCOUNT_CHOICE_REQUIRED` or `ACCOUNT_NOT_ALLOWED`), which also lists the accounts that need an approver. When several are listed, ask the user which one. When the conversation holds none, ask the user to repeat their question so Sanka can return the accounts; do not run a read Action just to find refs (each run costs Sanka Credits), and never invent a ref.
 2. Require the reason in the user's own words. If they gave none, ask for it; never write one for them.
 3. Call `request_integration_access` with `account_ref` and `reason`. It is free and runs nothing.
 4. If the direct tool call returns `Auth required`, `missing_scope`, or `insufficient_scope`, call `auth_status` exactly once with `{ required_scopes: ["mcp:access"] }`. Tell the user to reconnect Sanka in their AI client (standard OAuth sign-in on Sanka), following its `reconnect_instructions`. After the user reconnects, retry the same Sanka request.
