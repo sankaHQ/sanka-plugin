@@ -1,0 +1,15 @@
+interface:
+  display_name: "Request Integration Access"
+  short_description: "Ask the workspace's admins to let the user use one of the workspace's integration accounts, such as the company HubSpot or Salesforce, with the reason the user gives. Free."
+  default_prompt: "Use $sanka:request-integration-access to ask the workspace's admins to let the user use one of the workspace's integration accounts, such as the company HubSpot or Salesforce, with the reason the user gives. Free."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sanka"
+      description: "Hosted Sanka MCP server for live Sanka workflows"
+      transport: "streamable_http"
+      url: "https://mcp.sanka.com/mcp"
+
+policy:
+  allow_implicit_invocation: false
