@@ -215,9 +215,18 @@ const READ_ACTION_SCOPES = {
   'get-read-action-run': ['read_actions:read'],
 };
 
+// Asking an admin for a workspace integration account uses the MCP resource `integration_access`,
+// which has no delegated scope: the hosted MCP requires `mcp:access`.
+const INTEGRATION_ACCESS_SCOPES = {
+  'request-integration-access': ['mcp:access'],
+};
+
 function requiredScopesForSkill(skillDirName) {
   if (skillDirName.startsWith('desk-')) {
     return deskRequiredScopes(skillDirName);
+  }
+  if (INTEGRATION_ACCESS_SCOPES[skillDirName]) {
+    return { mode: 'static', values: INTEGRATION_ACCESS_SCOPES[skillDirName] };
   }
   if (READ_ACTION_SCOPES[skillDirName]) {
     return { mode: 'static', values: READ_ACTION_SCOPES[skillDirName] };

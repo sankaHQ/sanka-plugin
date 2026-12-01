@@ -1,7 +1,7 @@
 interface:
   display_name: "List Read Actions"
-  short_description: "List the Sanka read Actions the user can run on their own HubSpot, Salesforce, Google Calendar and Gmail, with each one's price in Sanka Credits, inputs and whether their own login is connected."
-  default_prompt: "Use $sanka:list-read-actions to list the Sanka read Actions the user can run on their own HubSpot, Salesforce, Google Calendar and Gmail, with each one's price in Sanka Credits, inputs and whether their own login is connected."
+  short_description: "List the Sanka read Actions the user can run on their HubSpot, Salesforce, Google Calendar and Gmail, with each one's price in Sanka Credits, inputs, whether their own login is connected and the accounts it can read with."
+  default_prompt: "Use $sanka:list-read-actions to list the Sanka read Actions the user can run on their HubSpot, Salesforce, Google Calendar and Gmail, with each one's price in Sanka Credits, inputs, whether their own login is connected and the accounts it can read with."
 
 dependencies:
   tools:

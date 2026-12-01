@@ -1,7 +1,7 @@
 interface:
   display_name: "Run Read Action"
-  short_description: "Run a Sanka read Action on the user's own HubSpot, Salesforce, Google Calendar or Gmail, as their own login, and give the result with its method. Each completed run costs the Action's Sanka Credits."
-  default_prompt: "Use $sanka:run-read-action to run a Sanka read Action on the user's own HubSpot, Salesforce, Google Calendar or Gmail, as their own login, and give the result with its method. Each completed run costs the Action's Sanka Credits."
+  short_description: "Run a Sanka read Action on the user's HubSpot, Salesforce, Google Calendar or Gmail, with their own login or a workspace account an admin granted them, and give the result with the account it read and its method. Each completed run costs the Action's Sanka Credits."
+  default_prompt: "Use $sanka:run-read-action to run a Sanka read Action on the user's HubSpot, Salesforce, Google Calendar or Gmail, with their own login or a workspace account an admin granted them, and give the result with the account it read and its method. Each completed run costs the Action's Sanka Credits."
 
 dependencies:
   tools:

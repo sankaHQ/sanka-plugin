@@ -1,7 +1,7 @@
 interface:
   display_name: "Read Actions"
-  short_description: "Answer a question from the user's own HubSpot, Salesforce, Google Calendar or Gmail with Sanka read Actions, read live as their own login, with the price told first and the method given with every number."
-  default_prompt: "Use $sanka:read-actions to answer a question from the user's own HubSpot, Salesforce, Google Calendar or Gmail with Sanka read Actions, read live as their own login, with the price told first and the method given with every number."
+  short_description: "Answer a question from the user's HubSpot, Salesforce, Google Calendar or Gmail with Sanka read Actions, read live with their own login or a workspace account an admin granted them, with the price told first and the account and method given with every number."
+  default_prompt: "Use $sanka:read-actions to answer a question from the user's HubSpot, Salesforce, Google Calendar or Gmail with Sanka read Actions, read live with their own login or a workspace account an admin granted them, with the price told first and the account and method given with every number."
 
 dependencies:
   tools:
