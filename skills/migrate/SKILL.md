@@ -6,7 +6,7 @@ argument-hint: "[source, destination, migration, or requested scope]"
 # Migrate Data
 
 Use attached Sanka migration tools. The API owns execution state and prerequisites.
-Load this workflow only for migration requests, including when routed here by the Sanka entrypoint; narrower tools remain individually usable. Before changing Program configuration, mappings, transfer state, ingestion, repair, review or code migration evidence, read [operation details](references/operations.md) for the relevant safety requirements.
+Load this workflow only for migration requests, including when routed here by the Sanka entrypoint; narrower tools remain individually usable. Before changing Program configuration, mappings, transfer state, ingestion, repair, or review, read [operation details](references/operations.md) for the relevant safety requirements.
 
 Workflow:
 
