@@ -1,7 +1,7 @@
 interface:
-  display_name: "Desk Run Action"
-  short_description: "File a Sanka Desk Action the user confirmed after its preview, as a Desk ticket with Desk's approvals."
-  default_prompt: "Use $sanka:desk-run-action to file a Sanka Desk Action the user confirmed after its preview, as a Desk ticket with Desk's approvals."
+  display_name: "Sanka Bot Run Action"
+  short_description: "File a Sanka Bot Action the user confirmed after its preview, as a Sanka Bot ticket with Sanka Bot's approvals."
+  default_prompt: "Use $sanka:desk-run-action to file a Sanka Bot Action the user confirmed after its preview, as a Sanka Bot ticket with Sanka Bot's approvals."
 
 dependencies:
   tools:

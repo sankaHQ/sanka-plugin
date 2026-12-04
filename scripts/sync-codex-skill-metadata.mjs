@@ -190,7 +190,7 @@ function scopeKeyForSkill(skillDirName) {
   return undefined;
 }
 
-// Sanka Desk tools use the MCP resources `desk_tickets` (requests) and `desk_actions` (Actions and
+// Sanka Bot's desk_* tools use the MCP resources `desk_tickets` (requests) and `desk_actions` (Actions and
 // approvals), not the Flow `tickets` resource. The hosted MCP requires `<resource>:<read|write>`
 // when it delegates that scope to `mcp:access`, and `mcp:access` itself otherwise.
 const DESK_ACTION_SKILLS = new Set(['desk-list-actions', 'desk-preview-action', 'desk-run-action', 'desk-list-my-approvals']);

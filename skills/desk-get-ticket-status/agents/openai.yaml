@@ -1,7 +1,7 @@
 interface:
-  display_name: "Desk Get Ticket Status"
-  short_description: "Read the status of one of the user's own Sanka Desk IT requests, including its approval page while it waits for approval."
-  default_prompt: "Use $sanka:desk-get-ticket-status to read the status of one of the user's own Sanka Desk IT requests, including its approval page while it waits for approval."
+  display_name: "Sanka Bot Get Ticket Status"
+  short_description: "Read the status of one of the user's own IT requests with Sanka Bot (formerly Sanka Desk), including its approval page while it waits for approval."
+  default_prompt: "Use $sanka:desk-get-ticket-status to read the status of one of the user's own IT requests with Sanka Bot (formerly Sanka Desk), including its approval page while it waits for approval."
 
 dependencies:
   tools:

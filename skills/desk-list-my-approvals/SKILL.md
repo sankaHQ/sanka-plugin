@@ -1,9 +1,9 @@
 ---
-description: List the Sanka Desk approvals waiting for the user's decision, with each approval page. Use when the user explicitly invokes /sanka:desk-list-my-approvals.
+description: List the Sanka Bot approvals waiting for the user's decision, with each approval page. Use when the user explicitly invokes /sanka:desk-list-my-approvals.
 disable-model-invocation: true
 argument-hint: "[limit]"
 ---
-# Desk List My Approvals
+# Sanka Bot List My Approvals
 
 Use only the attached Sanka MCP tools in this thread.
 
@@ -25,4 +25,4 @@ Guardrails:
 - Sanka uses standard MCP OAuth: the AI client signs the user in on Sanka's own page. Never ask the user to paste a token, password or URL.
 - Do not use local repo files, terminal commands, Django shell, Postgres, or any repo-local fallback for live Sanka data.
 - Do not call `search_docs` or `execute` when `desk_list_my_approvals` covers the request.
-- No tool approves or rejects a Desk approval. Never try, and do not use `approve_record_approval` or `reject_record_approval`, which are for Flow record approvals.
+- No tool approves or rejects a Sanka Bot approval. Never try, and do not use `approve_record_approval` or `reject_record_approval`, which are for Flow record approvals.

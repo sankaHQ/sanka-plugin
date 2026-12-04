@@ -1,7 +1,7 @@
 interface:
-  display_name: "Desk Create Ticket"
-  short_description: "File an IT request with Sanka Desk, the company's IT service desk, in the user's own words."
-  default_prompt: "Use $sanka:desk-create-ticket to file an IT request with Sanka Desk, the company's IT service desk, in the user's own words."
+  display_name: "Sanka Bot Create Ticket"
+  short_description: "File an IT request with Sanka Bot (formerly Sanka Desk) in the user's own words."
+  default_prompt: "Use $sanka:desk-create-ticket to file an IT request with Sanka Bot (formerly Sanka Desk) in the user's own words."
 
 dependencies:
   tools:

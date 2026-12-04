@@ -1,9 +1,9 @@
 ---
-description: Preview a Sanka Desk Action with its inputs, with nothing filed, and ask the user whether to create the ticket. Use when the user explicitly invokes /sanka:desk-preview-action.
+description: Preview a Sanka Bot Action with its inputs, with nothing filed, and ask the user whether to create the ticket. Use when the user explicitly invokes /sanka:desk-preview-action.
 disable-model-invocation: true
 argument-hint: "<operation key such as hubspot_account_setup, and its inputs>"
 ---
-# Desk Preview Action
+# Sanka Bot Preview Action
 
 Use only the attached Sanka MCP tools in this thread.
 

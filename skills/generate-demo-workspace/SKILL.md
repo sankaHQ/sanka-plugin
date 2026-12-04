@@ -1,5 +1,5 @@
 ---
-description: Build a new Free demo workspace for a Sanka Desk, Sanka Flow, Sanka Monitor or Sanka Migrate demo. Use when the user explicitly invokes /sanka:generate-demo-workspace.
+description: Build a new Free demo workspace for a Sanka Bot, Sanka Flow, Sanka Monitor or Sanka Migrate demo. Use when the user explicitly invokes /sanka:generate-demo-workspace.
 disable-model-invocation: true
 argument-hint: "<product and case>"
 ---
@@ -11,7 +11,7 @@ Use only the attached Sanka MCP tools in this thread.
 
 Workflow:
 
-1. If the product (`desk`, `flow`, `monitor` or `migrate`) or the case is missing, call `generate_demo_workspace` with `action: "cases"` and offer the matching cases in a concise follow-up.
+1. If the product (`desk` for Sanka Bot, `flow`, `monitor` or `migrate`) or the case is missing, call `generate_demo_workspace` with `action: "cases"` and offer the matching cases in a concise follow-up.
 2. Pass `language`, `currency`, `timezone` and, for Sanka Monitor, `size` only when the user names them; otherwise the case's own apply. Pass `colleagues` (up to five e-mail addresses) only for the Sanka colleagues the user names to add to the demo as admins; they are added directly and get no e-mail.
 3. Call `generate_demo_workspace` with `action: "build"`, the `product`, the `case` and a `client_key` you keep for this request, so a retried call returns the same demo instead of a second one.
 4. The build runs in the background and usually takes a few minutes. Read it back with `action: "status"` and the returned `demo_id` until it is `ready` or `failed`.
