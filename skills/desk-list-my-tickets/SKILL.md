@@ -1,9 +1,9 @@
 ---
-description: List the user's own IT requests with Sanka Desk, the company's IT service desk. Use when the user explicitly invokes /sanka:desk-list-my-tickets.
+description: List the user's own IT requests with Sanka Bot (formerly Sanka Desk). Use when the user explicitly invokes /sanka:desk-list-my-tickets.
 disable-model-invocation: true
 argument-hint: "[open, closed or all, and a limit]"
 ---
-# Desk List My Tickets
+# Sanka Bot List My Tickets
 
 Use only the attached Sanka MCP tools in this thread.
 
@@ -25,5 +25,5 @@ Guardrails:
 - Sanka uses standard MCP OAuth: the AI client signs the user in on Sanka's own page. Never ask the user to paste a token, password or URL.
 - Do not use local repo files, terminal commands, Django shell, Postgres, or any repo-local fallback for live Sanka data.
 - Do not call `search_docs` or `execute` when `desk_list_my_tickets` covers the request.
-- Do not mix in Flow ticket records from `list_tickets`; Desk requests are the company's IT requests.
-- `DESK_NOT_ENABLED` means Sanka Desk is not switched on in this workspace; say so.
+- Do not mix in Flow ticket records from `list_tickets`; Sanka Bot requests are the company's IT requests.
+- `DESK_NOT_ENABLED` means Sanka Bot is not switched on in this workspace; say so.

@@ -1,7 +1,7 @@
 interface:
-  display_name: "Desk List My Approvals"
-  short_description: "List the Sanka Desk approvals waiting for the user's decision, with each approval page."
-  default_prompt: "Use $sanka:desk-list-my-approvals to list the Sanka Desk approvals waiting for the user's decision, with each approval page."
+  display_name: "Sanka Bot List My Approvals"
+  short_description: "List the Sanka Bot approvals waiting for the user's decision, with each approval page."
+  default_prompt: "Use $sanka:desk-list-my-approvals to list the Sanka Bot approvals waiting for the user's decision, with each approval page."
 
 dependencies:
   tools:

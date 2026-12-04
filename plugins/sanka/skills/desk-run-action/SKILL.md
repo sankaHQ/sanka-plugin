@@ -1,9 +1,9 @@
 ---
-description: File a Sanka Desk Action the user confirmed after its preview, as a Desk ticket with Desk's approvals. Use when the user explicitly invokes /sanka:desk-run-action.
+description: File a Sanka Bot Action the user confirmed after its preview, as a Sanka Bot ticket with Sanka Bot's approvals. Use when the user explicitly invokes /sanka:desk-run-action.
 disable-model-invocation: true
 argument-hint: "<operation key and inputs of the previewed Action>"
 ---
-# Desk Run Action
+# Sanka Bot Run Action
 
 Use only the attached Sanka MCP tools in this thread.
 

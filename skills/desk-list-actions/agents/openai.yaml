@@ -1,7 +1,7 @@
 interface:
-  display_name: "Desk List Actions"
-  short_description: "List the Sanka Desk Actions the user can ask for in this workspace and what each integration's rule lets them do."
-  default_prompt: "Use $sanka:desk-list-actions to list the Sanka Desk Actions the user can ask for in this workspace and what each integration's rule lets them do."
+  display_name: "Sanka Bot List Actions"
+  short_description: "List the Sanka Bot Actions the user can ask for in this workspace and what each integration's rule lets them do."
+  default_prompt: "Use $sanka:desk-list-actions to list the Sanka Bot Actions the user can ask for in this workspace and what each integration's rule lets them do."
 
 dependencies:
   tools:
