@@ -1,5 +1,5 @@
 ---
-description: Ask Sanka Bot for an IT change such as a HubSpot, Salesforce, Google Workspace, Microsoft 365, Okta, Slack or Sanka Flow account, access or license, a Gmail setting or a Google Calendar change, previewed and confirmed before anything is filed. Use when the user explicitly invokes /sanka:desk-actions or asks Sanka to run a Sanka Bot Action (a Desk Action before Sanka Desk became Sanka Bot).
+description: Ask Sanka Bot for an IT change such as a HubSpot, Salesforce, Google Workspace, Microsoft 365, Okta, Slack or Sanka account, access or license, a Gmail setting or a Google Calendar change, previewed and confirmed before anything is filed. Use when the user explicitly invokes /sanka:desk-actions or asks Sanka to run a Sanka Bot Action (a Desk Action before Sanka Desk became Sanka Bot).
 disable-model-invocation: true
 argument-hint: "[the IT change in your own words, and who it is for]"
 ---
@@ -40,7 +40,7 @@ Integrations (`desk_list_actions` is the source of truth for what this workspace
 - Microsoft 365: accounts, groups and licenses in the company's Microsoft Entra ID, and signing out sessions. A new account's first password and password resets are set by the company's admin.
 - Okta: accounts, groups and the account's lifecycle (activate, suspend, unlock), clearing sessions and resetting factors. Okta e-mails the activation and password-reset links itself.
 - Slack: creating or deactivating a Slack account and channel invitations are steps the company's Slack admin carries out after approval.
-- Sanka Flow: inviting members, roles and permission sets, team membership, and for leavers blocking login and handing their records to a successor. A higher role waits for a stricter approval.
+- Sanka: inviting members, roles and permission sets, team membership, and for leavers blocking login and handing their records to a successor. A higher role waits for a stricter approval.
 
 Guardrails:
 - Do not call `auth_status` or `connect_sanka` as a preflight for this command.

@@ -1,4 +1,4 @@
-# Sanka Flow extension packaging
+# Sanka extension packaging
 
 The private Flow pilot supports order review, confirmed invoice draft creation,
 submission recovery and saved-invoice readback. It is exposed only when the MCP

@@ -1,6 +1,6 @@
 ---
 name: list-presentations
-description: Find presentations in Sanka Flow Docs or a migration program. Use when the user explicitly invokes /sanka:list-presentations.
+description: Find presentations in Sanka Docs or a migration program. Use when the user explicitly invokes /sanka:list-presentations.
 disable-model-invocation: true
 argument-hint: "[presentation or export details]"
 ---

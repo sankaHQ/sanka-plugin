@@ -10,7 +10,7 @@ Use the attached Sanka MCP presentation tools for routine Sanka Doc decks. Prese
 
 Workflow:
 
-1. Call `get_presentation_catalog` once per session. For writes, call `current_workspace` and carry its internal ID as `expected_workspace_id`; include `program_id` for migration program Docs and omit it for Sanka Flow Docs.
+1. Call `get_presentation_catalog` once per session. For writes, call `current_workspace` and carry its internal ID as `expected_workspace_id`; include `program_id` for migration program Docs and omit it for Sanka Docs.
 2. Outline first: one message per slide with a title stating the point. Aim for at most six bullets of 80 characters each (40 for Japanese). Preserve supplied facts, names and figures exactly. Write Japanese explanations in natural ですます.
 3. Choose blocks by content shape, with one accent emphasis per slide. Images need descriptive alt text and asset IDs returned by the presentation upload or import tools. Show a saved Sanka diagram with a `sankaDiagram` block (its `diagramId` from `list_ferry_diagrams`, plus alt text): it always shows the diagram's latest revision, so later fixes go to the diagram itself.
 4. Layouts place blocks by default. Use a free slide (`positioning: "free"`, a `frame` per block) only when the user asks for exact placement, overlapping elements such as text over a photo, shapes and arrows, or a given design, and the catalog says free placement is available (`freeform.available`). Keep boxes in the catalog's `freeform.safeArea`, align them to its 12-column grid, leave at least 16 px between boxes, prefer `sizing: "auto"` for text, keep theme text sizes unless asked and rotate only when asked. Convert an existing slide with the `set_slide_positioning` op.
