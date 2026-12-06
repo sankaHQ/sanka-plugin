@@ -1,5 +1,5 @@
 ---
-description: Build a new Free demo workspace for a Sanka Bot, Sanka Flow, Sanka Monitor or Sanka Migrate demo. Use when the user explicitly invokes /sanka:generate-demo-workspace.
+description: Build a new Free demo workspace for a Sanka Bot, Sanka, Sanka Monitor or Sanka Migrate demo. Use when the user explicitly invokes /sanka:generate-demo-workspace.
 disable-model-invocation: true
 argument-hint: "<product and case>"
 ---

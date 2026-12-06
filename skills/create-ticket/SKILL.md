@@ -1,5 +1,5 @@
 ---
-description: Create a customer support ticket in live Sanka Flow. Use when the user explicitly invokes /sanka:create-ticket.
+description: Create a customer support ticket in live Sanka. Use when the user explicitly invokes /sanka:create-ticket.
 disable-model-invocation: true
 argument-hint: "[details to create the record]"
 ---
