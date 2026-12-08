@@ -221,7 +221,15 @@ const INTEGRATION_ACCESS_SCOPES = {
   'request-integration-access': ['mcp:access'],
 };
 
+// Inquiries (customer conversations) use the MCP resource `inquiries`, delegated to `mcp:access`.
+const INQUIRY_SCOPES = {
+  inquiries: ['inquiries:read', 'inquiries:write'],
+};
+
 function requiredScopesForSkill(skillDirName) {
+  if (INQUIRY_SCOPES[skillDirName]) {
+    return { mode: 'static', values: INQUIRY_SCOPES[skillDirName] };
+  }
   if (skillDirName.startsWith('desk-')) {
     return deskRequiredScopes(skillDirName);
   }

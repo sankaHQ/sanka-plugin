@@ -1,0 +1,15 @@
+interface:
+  display_name: "Sanka Partner (Agent-Native Affiliate Network)"
+  short_description: "Search AI tool affiliate programs, auto-apply to Sanka Native programs, generate tracked /r/<code> referral links with mandatory EN/JA disclosures, and manage a public AI Stack via Sanka Partner MCP tools or the sanka partner CLI."
+  default_prompt: "Use $sanka:partner to search AI tool affiliate programs, auto-apply to Sanka Native programs, generate tracked /r/<code> referral links with mandatory EN/JA disclosures, and manage a public AI Stack via Sanka Partner MCP tools or the sanka partner CLI."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sanka"
+      description: "Hosted Sanka MCP server for live Sanka workflows"
+      transport: "streamable_http"
+      url: "https://mcp.sanka.com/mcp"
+
+policy:
+  allow_implicit_invocation: false
