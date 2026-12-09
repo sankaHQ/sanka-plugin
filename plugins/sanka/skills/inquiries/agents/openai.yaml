@@ -1,7 +1,7 @@
 interface:
   display_name: "Inquiries"
-  short_description: "Work the workspace's Inquiries, the conversations its own customers start by chat widget, e-mail or API: find and read them with the requester's identity and context, reply or add internal notes, move stages, assign, open a Flow ticket for follow-up, link feature requests and add the knowledge the AI answers from."
-  default_prompt: "Use $sanka:inquiries to work the workspace's Inquiries, the conversations its own customers start by chat widget, e-mail or API: find and read them with the requester's identity and context, reply or add internal notes, move stages, assign, open a Flow ticket for follow-up, link feature requests and add the knowledge the AI answers from."
+  short_description: "Work the workspace's Inquiries, the conversations its own customers start through Sanka's channels (chat widget, hosted link, e-mail, API or in-app), shown in Messages: find and read them with the requester's identity and context, reply or add internal notes, move stages, assign, open a Flow ticket for follow-up, link feature requests and add the knowledge the AI answers from."
+  default_prompt: "Use $sanka:inquiries to work the workspace's Inquiries, the conversations its own customers start through Sanka's channels (chat widget, hosted link, e-mail, API or in-app), shown in Messages: find and read them with the requester's identity and context, reply or add internal notes, move stages, assign, open a Flow ticket for follow-up, link feature requests and add the knowledge the AI answers from."
 
 dependencies:
   tools:
