@@ -9,13 +9,14 @@ Use only the attached Sanka MCP tools in this thread.
 
 Workflow:
 
-1. Gather the required upload details from the request. If key required fields are missing, ask a concise follow-up.
-2. In local Sanka plugin clients, when the user provides a local receipt or invoice path, call `upload_expense_attachment` with `local_file_path` set to that exact absolute path. The packaged local proxy reads the original file bytes and forwards `content_base64` to hosted Sanka MCP.
-3. For a small, already available `content_base64` payload, call `upload_expense_attachment` directly.
-4. For oversized client-local PDFs or when direct upload reports a size limit, use `start_expense_attachment_upload` with the same `local_file_path`, then `append_expense_attachment_upload_chunk` with `local_file_path`, the returned `next_offset`, and `local_chunk_size` at or below the returned `chunk_size`, then `finish_expense_attachment_upload`.
-5. Once `start_expense_attachment_upload` succeeds, finish the upload sequence. Multiple append calls are expected; do not abandon the attachment only because the upload needs many chunks.
-6. If the direct tool call returns `Auth required`, `missing_scope`, or `insufficient_scope`, call `auth_status` exactly once with `{ required_scopes: ["expenses:write"] }`. Tell the user to reconnect Sanka in their AI client (standard OAuth sign-in on Sanka), following its `reconnect_instructions`. After the user reconnects, retry the same Sanka request.
-7. Summarize the uploaded result clearly, including the returned `file_id`.
+1. Gather the required upload details from the request. Supported receipt attachments include images (PNG, JPEG, WebP, HEIC, GIF) and PDFs. If key required fields are missing, ask a concise follow-up.
+2. In local Sanka plugin clients, when the user provides a local receipt image or PDF path, call `upload_expense_attachment` with `local_file_path` set to that exact absolute path. The packaged local proxy reads the original file bytes and forwards `content_base64` to hosted Sanka MCP.
+3. In hosts that attach files directly as MCP file parameters (such as ChatGPT), pass `receipt_file` to `upload_expense_attachment` (or `upload_flow_expense_receipt` on the `/chatgpt` connector).
+4. For a small, already available `content_base64` payload, call `upload_expense_attachment` directly.
+5. For oversized client-local receipt images or PDFs or when direct upload reports a size limit, use `start_expense_attachment_upload` with the same `local_file_path`, then `append_expense_attachment_upload_chunk` with `local_file_path`, the returned `next_offset`, and `local_chunk_size` at or below the returned `chunk_size`, then `finish_expense_attachment_upload`.
+6. Once `start_expense_attachment_upload` succeeds, finish the upload sequence. Multiple append calls are expected; do not abandon the attachment only because the upload needs many chunks.
+7. If the direct tool call returns `Auth required`, `missing_scope`, or `insufficient_scope`, call `auth_status` exactly once with `{ required_scopes: ["expenses:write"] }`. Tell the user to reconnect Sanka in their AI client (standard OAuth sign-in on Sanka), following its `reconnect_instructions`. After the user reconnects, retry the same Sanka request.
+8. Summarize the uploaded result clearly, including the returned `file_id`.
 
 Guardrails:
 - Do not call `auth_status` or `connect_sanka` as a preflight for this command.

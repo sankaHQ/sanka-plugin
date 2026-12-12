@@ -32,6 +32,22 @@ try {
   assert.equal(direct.params.arguments.content_base64, expectedBase64);
   assert.equal("local_file_path" in direct.params.arguments, false);
 
+  const heicPath = path.join(tempDir, "receipt.heic");
+  const heicBytes = Buffer.from([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63]);
+  fs.writeFileSync(heicPath, heicBytes);
+  const directHeic = prepareLocalFileUploadToolCall({
+    jsonrpc: "2.0",
+    id: 11,
+    method: "tools/call",
+    params: {
+      name: "upload_expense_attachment",
+      arguments: { local_file_path: heicPath }
+    }
+  });
+  assert.equal(directHeic.params.arguments.filename, "receipt.heic");
+  assert.equal(directHeic.params.arguments.mime_type, "image/heic");
+  assert.equal(directHeic.params.arguments.content_base64, heicBytes.toString("base64"));
+
   const start = prepareLocalFileUploadToolCall({
     jsonrpc: "2.0",
     id: 2,
