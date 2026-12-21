@@ -1,0 +1,15 @@
+interface:
+  display_name: "Check sales call drafts"
+  short_description: "Check the personal Sanka Bot goal for sales follow-up drafts."
+  default_prompt: "Use $sanka:desk-get-call-draft-setup to check the personal Sanka Bot goal for sales follow-up drafts."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sanka"
+      description: "Hosted Sanka MCP server for live Sanka workflows"
+      transport: "streamable_http"
+      url: "https://mcp.sanka.com/mcp"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,15 @@
+interface:
+  display_name: "Set up sales call drafts"
+  short_description: "Set up or pause personal sales follow-up drafts in Sanka Bot."
+  default_prompt: "Use $sanka:desk-set-call-draft-setup to set up or pause personal sales follow-up drafts in Sanka Bot."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sanka"
+      description: "Hosted Sanka MCP server for live Sanka workflows"
+      transport: "streamable_http"
+      url: "https://mcp.sanka.com/mcp"
+
+policy:
+  allow_implicit_invocation: false
