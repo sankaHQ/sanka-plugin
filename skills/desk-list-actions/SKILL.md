@@ -12,7 +12,7 @@ Workflow:
 1. Call `desk_list_actions` directly.
 2. If the direct tool call returns `Auth required`, `missing_scope`, or `insufficient_scope`, call `auth_status` exactly once with `{ required_scopes: ["desk_actions:read"] }`. Tell the user to reconnect Sanka in their AI client (standard OAuth sign-in on Sanka), following its `reconnect_instructions`. After the user reconnects, retry the same Sanka request.
 3. Summarize each Action's purpose, the systems it touches, whether Sanka Bot makes the change or the company's admin carries it out (`executable`), and what the user may do (`access.mode`: `run`; `request`, which always waits for an approver; `none`, which is refused), with its required inputs. Narrow the list to the system or change the user named.
-4. When the user wants one of them, preview it with `desk_preview_action` before anything is filed. When none fits, or the mode is `none`, offer to file an ordinary IT request with `desk_create_ticket`.
+4. When the user wants one of them, preview it with `desk_preview_action` before anything is filed. When none fits, or the mode is `none`, offer to file a Sanka Bot request with `desk_create_ticket`.
 
 Guardrails:
 - Do not call `auth_status` or `connect_sanka` as a preflight for this command.
