@@ -14,7 +14,7 @@ Workflow:
 3. If the direct tool call returns `Auth required`, `missing_scope`, or `insufficient_scope`, call `auth_status` exactly once with `{ required_scopes: ["desk_actions:write"] }`. Tell the user to reconnect Sanka in their AI client (standard OAuth sign-in on Sanka), following its `reconnect_instructions`. After the user reconnects, retry the same Sanka request.
 4. Give the ticket reference and what happens next. When it waits for approval, give the approval page from `desk_get_ticket_status` (`pending_approval.approval_url`). Follow it with `desk_get_ticket_status`.
 5. On `DESK_PLAN_CHANGED`, call `desk_preview_action` again, show the new preview, ask "Create this ticket?" again and run only with the new `plan_hash` after a new yes.
-6. On `DESK_ACTION_NOT_ALLOWED` or `DESK_ACTION_SURFACE_OFF`, explain the integration's rule, do not retry, and offer to file an ordinary IT request with `desk_create_ticket`.
+6. On `DESK_ACTION_NOT_ALLOWED` or `DESK_ACTION_SURFACE_OFF`, explain the integration's rule, do not retry, and offer to file a Sanka Bot request with `desk_create_ticket`.
 7. When the preview said `credits_short`, or the run is later cancelled with `DESK_CREDITS_REQUIRED`, say the workspace's Sanka Credits ran out and that a workspace admin can add them at `credits_url`.
 
 Guardrails:

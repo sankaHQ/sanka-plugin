@@ -1,17 +1,17 @@
 ---
-description: Ask Sanka Bot for an IT change such as a HubSpot, Salesforce, Google Workspace, Microsoft 365, Okta, Slack or Sanka account, access or license, a Gmail setting or a Google Calendar change, previewed and confirmed before anything is filed. Use when the user explicitly invokes /sanka:desk-actions or asks Sanka to run a Sanka Bot Action (a Desk Action before Sanka Desk became Sanka Bot).
+description: Ask Sanka Bot for a business or workspace action across connected tools (Sanka CRM/ERP, HubSpot, Salesforce, QuickBooks, Xero, Google Workspace, Microsoft 365, Okta, Slack, Zoom, and more), previewed and confirmed before anything is filed. Use when the user explicitly invokes /sanka:desk-actions or asks Sanka to run a Sanka Bot Action.
 disable-model-invocation: true
-argument-hint: "[the IT change in your own words, and who it is for]"
+argument-hint: "[the change in your own words, and who or what it is for]"
 ---
 # Sanka Bot Actions
 
 Use only the attached Sanka MCP tools in this thread.
 
-Sanka Bot (formerly Sanka Desk) takes the company's IT requests; its MCP tools keep the `desk_` names. Sanka Bot Actions are the changes Sanka Bot makes in the company's systems, in chat or in a Sanka Bot Workflow, such as `hubspot_account_setup`. From an AI client the connected person asks for one as the requester: each integration's rule, set by the company's admin, says whether they may start it, and Sanka Bot's approvals still apply. No tool approves anything, and nothing is filed before the person says yes to the preview.
+Sanka Bot takes the company's work requests across sales, operations, finance, HR and IT; its MCP tools keep the `desk_` names. Sanka Bot Actions are the changes Sanka Bot makes in the company's connected systems, in chat or in a Sanka Bot Workflow. From an AI client the connected person asks for one as the requester: each integration's rule, set by the company's admin, says whether they may start it, and Sanka Bot's approvals still apply. No tool approves anything, and nothing is filed before the person says yes to the preview.
 
 Workflow:
 
-1. Call `desk_list_actions` and pick the Action whose `purpose` fits the request. Read its `not_for`, `systems`, `executable` and `access.mode` (`run`; `request`, which always waits for an approver; `none`, which is refused). When none fits, or the mode is `none`, offer to file an ordinary IT request with `desk_create_ticket` in the person's words instead.
+1. Call `desk_list_actions` and pick the Action whose `purpose` fits the request. Read its `not_for`, `systems`, `executable` and `access.mode` (`run`; `request`, which always waits for an approver; `none`, which is refused). When none fits, or the mode is `none`, offer to file a Sanka Bot request with `desk_create_ticket` in the person's words instead.
 2. Fill the Action's inputs from its `inputs_schema`. Ask a concise follow-up for a required input the person did not give, such as the e-mail of the person the change is for; never invent one.
 3. Call `desk_preview_action` with the `operation_key` and `inputs`. Nothing is filed and nothing changes yet.
 4. Show the preview: the planned changes per system and which of them the company's admin carries out by hand, the risk, who would approve it (`decision` `needs_approval` names them), and the Sanka Credits it costs against what the workspace has. Then ask "Create this ticket?" and wait for the answer.
@@ -22,13 +22,13 @@ Workflow:
 
 When something stops the Action:
 
-- `decision: not_allowed` in the preview, or `DESK_ACTION_NOT_ALLOWED` from the run: the integration's rule does not let this person start the Action. Say so with the reason, do not retry, and offer `desk_create_ticket` so the company's IT decides.
+- `decision: not_allowed` in the preview, or `DESK_ACTION_NOT_ALLOWED` from the run: the integration's rule does not let this person start the Action. Say so with the reason, do not retry, and offer `desk_create_ticket` so their team decides.
 - `DESK_ACTION_SURFACE_OFF`: the company does not let AI clients start Actions on this integration. Say so, do not retry, and offer `desk_create_ticket`.
 - `DESK_PLAN_CHANGED`: the plan is no longer the one the person confirmed. Call `desk_preview_action` again, show the new preview, ask "Create this ticket?" again, and run only with the new `plan_hash` after a new yes.
-- `credits_short: true` in the preview: tell the person first that the workspace's Sanka Credits are not enough and that a workspace admin can add them at `credits_url`. A run cancelled later with `DESK_CREDITS_REQUIRED` (`state_reason: credits_required`) means the same; the request then goes to the company's IT, and the Action can be run again once credits are added.
+- `credits_short: true` in the preview: tell the person first that the workspace's Sanka Credits are not enough and that a workspace admin can add them at `credits_url`. A run cancelled later with `DESK_CREDITS_REQUIRED` (`state_reason: credits_required`) means the same; the request then goes to the company's support team, and the Action can be run again once credits are added.
 - `DESK_OPERATION_NOT_IN_CATALOG` or `DESK_PROVIDER_NOT_READY`: the Action is not offered here or its integration is not connected or ready. Offer `desk_create_ticket`.
 - `DESK_INPUT_INVALID`: fix the inputs with the person against `inputs_schema`, then preview again.
-- `DESK_NOT_ENABLED`: Sanka Bot is not switched on in this workspace. Tell the person to raise the request with their IT team the usual way.
+- `DESK_NOT_ENABLED`: Sanka Bot is not switched on in this workspace. Tell the person to raise the request with their team the usual way.
 
 Integrations (`desk_list_actions` is the source of truth for what this workspace offers; an item marked manual, or an Action with `executable: false`, is a step the company's admin carries out after approval):
 
@@ -54,7 +54,7 @@ Guardrails:
 - Never call `desk_run_action` without showing the preview from `desk_preview_action` and getting the person's yes to "Create this ticket?" for exactly that preview.
 - Never approve, reject or try to decide an approval, and never ask the person to approve their own request through this chat. Give the `approval_url`; the approver decides on the approval page in Sanka or in Slack.
 - Do not retry a refused Action (`not_allowed`, `DESK_ACTION_NOT_ALLOWED`, `DESK_ACTION_SURFACE_OFF`) or work around the integration's rule with other tools; offer `desk_create_ticket`.
-- IT requests go to Sanka Bot. Never file them with `create_ticket`, `update_ticket` or `update_ticket_status`, which stay for Flow ticket records, and do not save a directory workflow with `create_workflow` for one person's change when Sanka Bot takes it.
+- Sanka Bot work requests go to Sanka Bot. Never file them with `create_ticket`, `update_ticket` or `update_ticket_status`, which stay for Sanka ticket records, and do not save a directory workflow with `create_workflow` for one person's change when Sanka Bot takes it.
 - Do not change accounts in HubSpot, Salesforce, Google Workspace, Microsoft 365, Okta or Slack through other MCP servers or tools for a request Sanka Bot handles.
 - Take `operation_key` values and input names from `desk_list_actions`; do not invent them.
 - Do not use local repo files, terminal commands, Django shell, Postgres, or any repo-local fallback for live Sanka data.

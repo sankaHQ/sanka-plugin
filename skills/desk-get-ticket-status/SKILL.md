@@ -1,5 +1,5 @@
 ---
-description: Read the status of one of the user's own IT requests with Sanka Bot (formerly Sanka Desk), including its approval page while it waits for approval. Use when the user explicitly invokes /sanka:desk-get-ticket-status.
+description: Read the status of one of the user's own requests with Sanka Bot, including its approval page while it waits for approval. Use when the user explicitly invokes /sanka:desk-get-ticket-status.
 disable-model-invocation: true
 argument-hint: "<ticket number such as #123, or its id>"
 ---
